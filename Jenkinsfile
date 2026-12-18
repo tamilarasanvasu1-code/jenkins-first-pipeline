@@ -1,34 +1,32 @@
 pipeline {
     agent any
 
-    stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
+    environment {
+        PYTHON = 'C:\\Users\\TamilarasanVasu\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+    }
 
+    stages {
         stage('Python Version') {
             steps {
-                bat 'python --version'
+                bat '"%PYTHON%" --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install -r requirements.txt'
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
             }
         }
 
         stage('Build') {
             steps {
-                bat 'python calculator.py'
+                bat '"%PYTHON%" calculator.py'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'python -m pytest -v'
+                bat '"%PYTHON%" -m pytest -v'
             }
         }
     }
