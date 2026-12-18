@@ -11,7 +11,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'echo Building application...'
+                bat 'echo Hello Tamilarasan! Jenkins is connected to GitHub!'
             }
         }
 
